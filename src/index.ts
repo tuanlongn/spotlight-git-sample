@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
-import chalk from 'chalk';
-import { TodoManager } from './todo-manager';
+import * as chalk from 'chalk';
+import { TodoManager, Todo } from './todo-manager';
 
 const program = new Command();
 const todoManager = new TodoManager();
@@ -24,7 +24,7 @@ program
     }
     
     console.log(chalk.blue.bold('\n📋 Your TODO List:'));
-    todos.forEach((todo, index) => {
+    todos.forEach((todo: Todo, index: number) => {
       const status = todo.completed ? chalk.green('✅') : chalk.red('❌');
       const text = todo.completed ? chalk.strikethrough(todo.text) : todo.text;
       console.log(`${index + 1}. ${status} ${text}`);
