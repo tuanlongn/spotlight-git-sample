@@ -74,3 +74,15 @@ if (process.argv.length === 2) {
 }
 
 export default program;
+program
+  .command('status')
+  .description('Show todo statistics')
+  .action(() => {
+    const todos = todoManager.getAllTodos();
+    const completed = todos.filter(t => t.completed).length;
+    const pending = todos.length - completed;
+    console.log(chalk.blue.bold('\n📊 TODO Statistics:'));
+    console.log(`Total: ${todos.length}`);
+    console.log(`Completed: ${chalk.green(completed)}`);
+    console.log(`Pending: ${chalk.red(pending)}`);
+  });
