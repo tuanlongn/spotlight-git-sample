@@ -111,4 +111,20 @@ export class TodoManager {
     
     return { total, completed, pending };
   }
+
+  updateTodo(index: number, newText: string): boolean {
+    if (index >= 0 && index < this.todos.length && this.todos[index]) {
+      this.todos[index]!.text = newText.trim();
+      this.saveTodos();
+      return true;
+    }
+    return false;
+  }
+
+  searchTodos(query: string): Todo[] {
+    const searchTerm = query.toLowerCase();
+    return this.todos.filter(todo => 
+      todo.text.toLowerCase().includes(searchTerm)
+    );
+  }
 }
