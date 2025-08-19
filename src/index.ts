@@ -67,6 +67,67 @@ program
     }
   });
 
+program
+  .command('update <id> <text>')
+  .description('Update a todo text')
+  .action((id: string, text: string) => {
+    const todoId = parseInt(id) - 1;
+    const success = todoManager.updateTodo(todoId, text);
+    if (success) {
+      console.log(chalk.blue(`📝 Todo #${id} updated to: "${text}"`));
+    } else {
+      console.log(chalk.red(`❌ Todo #${id} not found`));
+    }
+  });
+
+program
+  .command('search <query>')
+  .description('Search todos by text')
+  .action((query: string) => {
+    const results = todoManager.searchTodos(query);
+    if (results.length === 0) {
+      console.log(chalk.yellow(`🔍 No todos found matching "${query}"`));
+      return;
+    }
+    
+    console.log(chalk.blue.bold(`\n🔍 Search results for "${query}":`));
+    results.forEach((todo, index) => {
+      const status = todo.completed ? chalk.green('✅') : chalk.red('❌');
+      const text = todo.completed ? chalk.strikethrough(todo.text) : todo.text;
+      console.log(`${index + 1}. ${status} ${text} (ID: ${todo.id})`);
+    });
+    console.log('');
+  });
+
+program
+  .command('clear')
+  .description('Clear all completed todos')
+  .action(() => {
+    const clearedCount = todoManager.clearCompleted();
+    if (clearedCount > 0) {
+      console.log(chalk.green(`🧹 Cleared ${clearedCount} completed todo(s)`));
+    } else {
+      console.log(chalk.yellow('📝 No completed todos to clear'));
+    }
+  });
+
+program
+  .command('stats')
+  .description('Show todo statistics')
+  .action(() => {
+    const stats = todoManager.getTodoCount();
+    console.log(chalk.blue.bold('\n📊 Todo Statistics:'));
+    console.log(`Total: ${chalk.cyan(stats.total)}`);
+    console.log(`Completed: ${chalk.green(stats.completed)}`);
+    console.log(`Pending: ${chalk.yellow(stats.pending)}`);
+    
+    if (stats.total > 0) {
+      const completionRate = Math.round((stats.completed / stats.total) * 100);
+      console.log(`Completion Rate: ${chalk.magenta(completionRate + '%')}`);
+    }
+    console.log('');
+  });
+
 if (process.argv.length === 2) {
   program.outputHelp();
 } else {
