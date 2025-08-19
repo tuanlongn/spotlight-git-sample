@@ -8,9 +8,9 @@ const program = new Command();
 const todoManager = new TodoManager();
 
 program
-  .name('todo-app')
-  .description('A simple TODO application built with TypeScript')
-  .version('1.0.0');
+  .name('todo-cli')
+  .description('An advanced TODO management system with TypeScript')
+  .version('2.0.0');
 
 program
   .command('list')
