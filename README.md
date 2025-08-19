@@ -1,15 +1,16 @@
-# TODO TypeScript App
+# Advanced TODO CLI
 
-A simple command-line TODO application built with TypeScript for Git training purposes.
+An advanced command-line TODO management system built with TypeScript for professional use.
 
 ## Features
 
-- ✅ Add new todos
-- 📋 List all todos
-- ✔️ Mark todos as completed
-- 🗑️ Remove todos
-- 💾 Persistent storage in JSON file
-- 🎨 Colorful CLI interface
+- ✅ Create new tasks
+- 📋 Display all tasks
+- ✔️ Complete tasks
+- 🗑️ Delete tasks
+- 📊 Task statistics
+- 💾 Persistent storage in tasks.json
+- 🎨 Beautiful CLI interface with colors
 
 ## Installation
 

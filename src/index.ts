@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
-import * as chalk from 'chalk';
+import chalk from 'chalk';
 import { TodoManager, Todo } from './todo-manager';
 
 const program = new Command();
 const todoManager = new TodoManager();
 
 program
-  .name('todo-app')
-  .description('A simple TODO application built with TypeScript')
-  .version('1.0.0');
+  .name('todo-cli')
+  .description('An advanced TODO management system with TypeScript')
+  .version('2.0.0');
 
 program
   .command('list')
@@ -74,3 +74,15 @@ if (process.argv.length === 2) {
 }
 
 export default program;
+program
+  .command('status')
+  .description('Show todo statistics')
+  .action(() => {
+    const todos = todoManager.getAllTodos();
+    const completed = todos.filter(t => t.completed).length;
+    const pending = todos.length - completed;
+    console.log(chalk.blue.bold('\n📊 TODO Statistics:'));
+    console.log(`Total: ${todos.length}`);
+    console.log(`Completed: ${chalk.green(completed)}`);
+    console.log(`Pending: ${chalk.red(pending)}`);
+  });

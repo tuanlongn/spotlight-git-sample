@@ -14,7 +14,7 @@ export class TodoManager {
   private nextId: number = 1;
 
   constructor() {
-    this.dataFile = path.join(process.cwd(), 'todos.json');
+    this.dataFile = path.join(process.cwd(), 'tasks.json');
     this.loadTodos();
   }
 
